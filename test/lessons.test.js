@@ -4,48 +4,10 @@ import http from 'node:http';
 import { ObjectId } from 'mongodb';
 import { createApp } from '../src/app.js';
 import { buildLessonFilter } from '../src/routes/lessons.js';
+import { createMockDb } from './mock-db.js';
 
-function createMockDb(initialLessons) {
-  const docs = initialLessons.map((item) => ({ ...item }));
-
-  function matches(doc, filter) {
-    if (!filter || Object.keys(filter).length === 0) return true;
-    if (filter.$and) return filter.$and.every((sub) => matches(doc, sub));
-    if (filter.$or) return filter.$or.some((sub) => matches(doc, sub));
-    return Object.entries(filter).every(([key, value]) => {
-      if (value instanceof RegExp) return value.test(String(doc[key] ?? ''));
-      if (value instanceof ObjectId) return String(doc[key]) === String(value);
-      return doc[key] === value;
-    });
-  }
-
-  return {
-    async command() {
-      return { ok: 1 };
-    },
-    collection(name) {
-      if (name !== 'lesson') throw new Error(`Unexpected collection: ${name}`);
-      return {
-        find(filter = {}) {
-          return {
-            async toArray() {
-              return docs.filter((doc) => matches(doc, filter));
-            },
-          };
-        },
-        async findOneAndUpdate(filter, update) {
-          const target = docs.find((doc) => matches(doc, filter));
-          if (!target) return null;
-          if (update.$set) Object.assign(target, update.$set);
-          return { ...target };
-        },
-      };
-    },
-  };
-}
-
-async function startLessonServer(initialLessons) {
-  const db = createMockDb(initialLessons);
+async function startLessonServer(lessons) {
+  const db = createMockDb({ lessons });
   const app = createApp({ db });
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -61,7 +23,7 @@ test('buildLessonFilter builds text, numeric, and teacher filters cleanly', () =
   assert.equal(combined.$and.length, 2);
 });
 
-test('GET /lessons returns all lessons and supports ?q= search', async () => {
+test('GET /lessons returns all lessons and supports ?q= across subject, location, price, spaces', async () => {
   const id1 = new ObjectId();
   const id2 = new ObjectId();
   const { server, baseUrl } = await startLessonServer([
@@ -72,14 +34,22 @@ test('GET /lessons returns all lessons and supports ?q= search', async () => {
   try {
     const allRes = await fetch(`${baseUrl}/lessons`);
     assert.equal(allRes.status, 200);
-    const all = await allRes.json();
-    assert.equal(all.length, 2);
+    assert.equal((await allRes.json()).length, 2);
 
-    const searchRes = await fetch(`${baseUrl}/lessons?q=18`);
-    assert.equal(searchRes.status, 200);
-    const filtered = await searchRes.json();
-    assert.equal(filtered.length, 1);
-    assert.equal(filtered[0].subject, 'Chess');
+    const byPriceRes = await fetch(`${baseUrl}/lessons?q=18`);
+    const byPrice = await byPriceRes.json();
+    assert.equal(byPrice.length, 1);
+    assert.equal(byPrice[0].subject, 'Chess');
+
+    const bySpacesRes = await fetch(`${baseUrl}/lessons?q=4`);
+    const bySpaces = await bySpacesRes.json();
+    assert.equal(bySpaces.length, 1);
+    assert.equal(bySpaces[0].subject, 'Chess');
+
+    const byTeacherRes = await fetch(`${baseUrl}/lessons?teacherId=t1`);
+    const byTeacher = await byTeacherRes.json();
+    assert.equal(byTeacher.length, 1);
+    assert.equal(byTeacher[0].subject, 'Mathematics');
   } finally {
     server.close();
   }
