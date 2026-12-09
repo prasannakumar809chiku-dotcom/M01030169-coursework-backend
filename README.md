@@ -11,6 +11,16 @@ Node.js and Express.js REST API connected to MongoDB Atlas using the official na
    npm start
    ```
 
+## API Endpoints
+- `GET /health` — Server and MongoDB Atlas health ping
+- `GET /lessons` — Retrieve all lessons (supports `?q=` search across subject, location, price, spaces and `?teacherId=`)
+- `POST /orders` — Validate customer name/phone and save order
+- `PUT /lessons/:id` — Update lesson attributes and available `spaces`
+- `GET /teachers` — Retrieve all teachers
+- `GET /teachers/:id/lessons` — Retrieve a teacher and the lessons they teach
+- `GET /enrolment/:lessonid` — Retrieve total purchased spaces for a lesson
+- `GET /images/:file` — Static lesson images (404 JSON if missing)
+
 ## Live Links
 - Back-end GitHub Repository: `<TODO: add backend repo URL>`
 - Render `/lessons` API URL: `<TODO: add https://...-m01030169.onrender.com/lessons>`

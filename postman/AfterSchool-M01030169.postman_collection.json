@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "AfterSchool Classes API (M01030169)",
+    "description": "Postman collection for CST3144 coursework (M01030169): lessons, orders, updates, search, teachers, enrolment, and images.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "lessonId",
+      "value": ""
+    },
+    {
+      "key": "teacherId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Get All Lessons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const lessons = pm.response.json();",
+              "pm.test('At least 10 lessons returned', () => pm.expect(lessons.length).to.be.at.least(10));",
+              "if (lessons.length > 0) { pm.collectionVariables.set('lessonId', lessons[0]._id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lessons"
+      }
+    },
+    {
+      "name": "Search Lessons by Query (?q=Hendon)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lessons?q=Hendon"
+      }
+    },
+    {
+      "name": "Search Lessons by Price (?q=25)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lessons?q=25"
+      }
+    },
+    {
+      "name": "Get All Teachers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const teachers = pm.response.json();",
+              "if (teachers.length > 0) { pm.collectionVariables.set('teacherId', teachers[0]._id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/teachers"
+      }
+    },
+    {
+      "name": "Get Lessons by Teacher",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/teachers/{{teacherId}}/lessons"
+      }
+    },
+    {
+      "name": "Save Customer Order (POST /orders)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Prasanna Kumar\",\n  \"phone\": \"07123456789\",\n  \"items\": [\n    {\n      \"lessonId\": \"{{lessonId}}\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "Update Lesson Spaces (PUT /lessons/:id)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"spaces\": 4\n}"
+        },
+        "url": "{{baseUrl}}/lessons/{{lessonId}}"
+      }
+    },
+    {
+      "name": "Get Enrolment Count (GET /enrolment/:lessonid)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/enrolment/{{lessonId}}"
+      }
+    },
+    {
+      "name": "Get Existing Lesson Image",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/images/math.svg"
+      }
+    },
+    {
+      "name": "Get Missing Image (404 JSON)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/images/missing.svg"
+      }
+    }
+  ]
+}
