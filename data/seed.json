@@ -1,0 +1,46 @@
+{
+  "teachers": [
+    {
+      "code": "T01",
+      "name": "Priya Nair",
+      "specialty": "STEM & Computing",
+      "email": "priya.nair@afterschool-m01030169.example",
+      "bio": "Computer science and mathematics specialist with 8 years of KS2–KS4 mentoring experience."
+    },
+    {
+      "code": "T02",
+      "name": "Daniel Brooks",
+      "specialty": "Humanities & Languages",
+      "email": "daniel.brooks@afterschool-m01030169.example",
+      "bio": "Leads creative literacy, French conversation, and historical enquiry workshops."
+    },
+    {
+      "code": "T03",
+      "name": "Amira Hassan",
+      "specialty": "Creative & Performing Arts",
+      "email": "amira.hassan@afterschool-m01030169.example",
+      "bio": "Visual artist, choir director, and drama coach running small-group studio sessions."
+    },
+    {
+      "code": "T04",
+      "name": "Liam O'Connor",
+      "specialty": "Sports & Strategy",
+      "email": "liam.oconnor@afterschool-m01030169.example",
+      "bio": "FA-qualified youth football coach and school chess club coordinator."
+    }
+  ],
+  "lessons": [
+    { "subject": "Mathematics", "location": "Hendon", "price": 25, "spaces": 5, "image": "math.svg", "teacherCode": "T01" },
+    { "subject": "English Literature", "location": "Finchley", "price": 22, "spaces": 5, "image": "english.svg", "teacherCode": "T02" },
+    { "subject": "Physics & Science Lab", "location": "Barnet", "price": 30, "spaces": 5, "image": "science.svg", "teacherCode": "T01" },
+    { "subject": "Web Coding Club", "location": "Camden", "price": 35, "spaces": 5, "image": "coding.svg", "teacherCode": "T01" },
+    { "subject": "Fine Art Studio", "location": "Hampstead", "price": 28, "spaces": 5, "image": "art.svg", "teacherCode": "T03" },
+    { "subject": "Acoustic Music", "location": "Golders Green", "price": 26, "spaces": 5, "image": "music.svg", "teacherCode": "T03" },
+    { "subject": "Strategy Chess", "location": "Hendon", "price": 18, "spaces": 5, "image": "chess.svg", "teacherCode": "T04" },
+    { "subject": "Drama & Stagecraft", "location": "Islington", "price": 24, "spaces": 5, "image": "drama.svg", "teacherCode": "T03" },
+    { "subject": "Youth Football", "location": "Mill Hill", "price": 20, "spaces": 5, "image": "football.svg", "teacherCode": "T04" },
+    { "subject": "Robotics Workshop", "location": "Camden", "price": 40, "spaces": 5, "image": "robotics.svg", "teacherCode": "T01" },
+    { "subject": "French Conversation", "location": "Finchley", "price": 21, "spaces": 5, "image": "french.svg", "teacherCode": "T02" },
+    { "subject": "World History", "location": "Barnet", "price": 19, "spaces": 5, "image": "history.svg", "teacherCode": "T02" }
+  ]
+}
