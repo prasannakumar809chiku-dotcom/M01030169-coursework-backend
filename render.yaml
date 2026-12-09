@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: afterschool-m01030169
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: afterschool_m01030169
+      - key: FRONTEND_ORIGIN
+        sync: false
