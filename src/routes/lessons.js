@@ -22,13 +22,14 @@ export function buildLessonFilter({ q, teacherId } = {}) {
 
   if (q && String(q).trim()) {
     const term = String(q).trim();
-    const regex = new RegExp(escapeRegex(term), 'i');
-    const orClauses = [{ subject: regex }, { location: regex }];
-
-    const numericTerm = Number(term);
-    if (!Number.isNaN(numericTerm)) {
-      orClauses.push({ price: numericTerm }, { spaces: numericTerm });
-    }
+    const escaped = escapeRegex(term);
+    const regex = new RegExp(escaped, 'i');
+    const orClauses = [
+      { subject: regex },
+      { location: regex },
+      { $expr: { $regexMatch: { input: { $toString: '$price' }, regex: escaped } } },
+      { $expr: { $regexMatch: { input: { $toString: '$spaces' }, regex: escaped } } },
+    ];
 
     conditions.push({ $or: orClauses });
   }

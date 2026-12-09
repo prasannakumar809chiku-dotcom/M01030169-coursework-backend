@@ -3,6 +3,9 @@ import { requestLogger } from './middleware/logger.js';
 import { corsMiddleware } from './middleware/cors.js';
 import { createImageRouter } from './middleware/images.js';
 import { createLessonsRouter } from './routes/lessons.js';
+import { createOrdersRouter } from './routes/orders.js';
+import { createTeachersRouter } from './routes/teachers.js';
+import { createEnrolmentRouter } from './routes/enrolment.js';
 
 /**
  * Builds and configures the Express application.
@@ -34,6 +37,9 @@ export function createApp({ allowedOrigins = ['*'], db = null } = {}) {
 
   if (db) {
     app.use('/lessons', createLessonsRouter(db));
+    app.use('/orders', createOrdersRouter(db));
+    app.use('/teachers', createTeachersRouter(db));
+    app.use('/enrolment', createEnrolmentRouter(db));
   }
 
   return app;
