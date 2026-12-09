@@ -2,6 +2,7 @@ import express from 'express';
 import { requestLogger } from './middleware/logger.js';
 import { corsMiddleware } from './middleware/cors.js';
 import { createImageRouter } from './middleware/images.js';
+import { createLessonsRouter } from './routes/lessons.js';
 
 /**
  * Builds and configures the Express application.
@@ -30,6 +31,10 @@ export function createApp({ allowedOrigins = ['*'], db = null } = {}) {
       return res.status(503).json({ status: 'error', error: error.message });
     }
   });
+
+  if (db) {
+    app.use('/lessons', createLessonsRouter(db));
+  }
 
   return app;
 }
