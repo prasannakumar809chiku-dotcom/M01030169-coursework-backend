@@ -22,5 +22,5 @@ Node.js and Express.js REST API connected to MongoDB Atlas using the official na
 - `GET /images/:file` — Static lesson images (404 JSON if missing)
 
 ## Live Links
-- Back-end GitHub Repository: `<TODO: add backend repo URL>`
+- Back-end GitHub Repository: https://github.com/prasannakumar809chiku-dotcom/M01030169-coursework-backend
 - Render `/lessons` API URL: `<TODO: add https://...-m01030169.onrender.com/lessons>`
