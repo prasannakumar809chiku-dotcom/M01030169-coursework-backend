@@ -2,6 +2,8 @@
   "teachers": [
     {
       "code": "T01",
+      "firstName": "Priya",
+      "lastName": "Nair",
       "name": "Priya Nair",
       "specialty": "STEM & Computing",
       "email": "priya.nair@afterschool-m01030169.example",
@@ -9,6 +11,8 @@
     },
     {
       "code": "T02",
+      "firstName": "Daniel",
+      "lastName": "Brooks",
       "name": "Daniel Brooks",
       "specialty": "Humanities & Languages",
       "email": "daniel.brooks@afterschool-m01030169.example",
@@ -16,6 +20,8 @@
     },
     {
       "code": "T03",
+      "firstName": "Amira",
+      "lastName": "Hassan",
       "name": "Amira Hassan",
       "specialty": "Creative & Performing Arts",
       "email": "amira.hassan@afterschool-m01030169.example",
@@ -23,6 +29,8 @@
     },
     {
       "code": "T04",
+      "firstName": "Liam",
+      "lastName": "O'Connor",
       "name": "Liam O'Connor",
       "specialty": "Sports & Strategy",
       "email": "liam.oconnor@afterschool-m01030169.example",

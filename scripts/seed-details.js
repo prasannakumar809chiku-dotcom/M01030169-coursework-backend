@@ -8,17 +8,20 @@ const __dirname = path.dirname(__filename);
 
 /**
  * Adds descriptive fields (ageGroup, durationMinutes, description, learningOutcomes)
- * to existing lessons in Atlas without modifying available spaces.
+ * to existing lessons and ensures teacher firstName/lastName/lessonIds are stored in Atlas
+ * without modifying available lesson spaces.
  */
 async function seedLessonDetails() {
   const seedPath = path.resolve(__dirname, '../data/seed.json');
   const raw = await fs.readFile(seedPath, 'utf8');
-  const { lessons } = JSON.parse(raw);
+  const { teachers, lessons } = JSON.parse(raw);
 
   const { db } = await connectToDatabase();
   try {
+    const teacherCollection = db.collection('teacher');
     const lessonCollection = db.collection('lesson');
-    let updatedCount = 0;
+    let updatedLessons = 0;
+    let updatedTeachers = 0;
 
     for (const lesson of lessons) {
       const result = await lessonCollection.updateOne(
@@ -33,11 +36,35 @@ async function seedLessonDetails() {
         }
       );
       if (result.modifiedCount > 0) {
-        updatedCount += 1;
+        updatedLessons += 1;
       }
     }
 
-    console.log(`Updated lesson detail fields for ${updatedCount} lesson(s) without altering spaces.`);
+    for (const teacher of teachers) {
+      const teacherDoc = await teacherCollection.findOne({ code: teacher.code });
+      if (!teacherDoc) continue;
+
+      const taught = await lessonCollection
+        .find({ teacherId: teacherDoc._id.toString() })
+        .toArray();
+      const lessonIds = taught.map((item) => item._id.toString());
+
+      const result = await teacherCollection.updateOne(
+        { _id: teacherDoc._id },
+        {
+          $set: {
+            firstName: teacher.firstName,
+            lastName: teacher.lastName,
+            lessonIds,
+          },
+        }
+      );
+      if (result.modifiedCount > 0) {
+        updatedTeachers += 1;
+      }
+    }
+
+    console.log(`Updated ${updatedLessons} lesson(s) and ${updatedTeachers} teacher(s) without altering spaces.`);
   } finally {
     await closeDatabase();
   }

@@ -14,6 +14,11 @@ test('seed.json satisfies coursework requirements (10+ lessons, 5 initial spaces
   assert.ok(teachers.length >= 4, 'Should define at least 4 teachers');
   assert.ok(lessons.length >= 10, 'Should define at least 10 lessons');
 
+  for (const teacher of teachers) {
+    assert.equal(typeof teacher.firstName, 'string');
+    assert.equal(typeof teacher.lastName, 'string');
+  }
+
   const teacherCodes = new Set(teachers.map((t) => t.code));
   const imagesDir = path.resolve(__dirname, '../public/images');
 

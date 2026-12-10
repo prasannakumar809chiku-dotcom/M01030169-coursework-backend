@@ -1,7 +1,17 @@
 import express from 'express';
 import { ObjectId } from 'mongodb';
 
-const ALLOWED_UPDATE_FIELDS = ['subject', 'location', 'price', 'spaces', 'image', 'teacherId'];
+const ALLOWED_UPDATE_FIELDS = [
+  'subject',
+  'location',
+  'price',
+  'spaces',
+  'image',
+  'teacherId',
+  'ageGroup',
+  'durationMinutes',
+  'description',
+];
 
 /**
  * Escapes special regular-expression characters in user search input.
