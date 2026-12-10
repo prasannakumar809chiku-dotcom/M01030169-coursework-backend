@@ -42,11 +42,13 @@ export function buildLessonFilter({ q, teacherId } = {}) {
 /**
  * Creates Express routes for lessons:
  * - GET /lessons
+ * - GET /lessons/:id
  * - PUT /lessons/:id
  */
 export function createLessonsRouter(db) {
   const router = express.Router();
   const lessonCollection = db.collection('lesson');
+  const teacherCollection = db.collection('teacher');
 
   // Retrieve all lessons (with optional ?q= search and ?teacherId= filter)
   router.get('/', async (req, res) => {
@@ -59,6 +61,30 @@ export function createLessonsRouter(db) {
       return res.json(lessons);
     } catch (error) {
       return res.status(500).json({ error: 'Failed to retrieve lessons', details: error.message });
+    }
+  });
+
+  // Retrieve a single lesson along with its assigned teacher profile
+  router.get('/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      if (!ObjectId.isValid(id)) {
+        return res.status(400).json({ error: 'Invalid lesson id format' });
+      }
+
+      const lesson = await lessonCollection.findOne({ _id: new ObjectId(id) });
+      if (!lesson) {
+        return res.status(404).json({ error: 'Lesson not found' });
+      }
+
+      let teacher = null;
+      if (lesson.teacherId && ObjectId.isValid(lesson.teacherId)) {
+        teacher = await teacherCollection.findOne({ _id: new ObjectId(lesson.teacherId) });
+      }
+
+      return res.json({ ...lesson, teacher });
+    } catch (error) {
+      return res.status(500).json({ error: 'Failed to retrieve lesson details', details: error.message });
     }
   });
 
