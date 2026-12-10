@@ -55,6 +55,13 @@
       }
     },
     {
+      "name": "Get Single Lesson Details (GET /lessons/:id)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lessons/{{lessonId}}"
+      }
+    },
+    {
       "name": "Search Lessons by Price (?q=25)",
       "request": {
         "method": "GET",

@@ -6,8 +6,8 @@ import { createApp } from '../src/app.js';
 import { buildLessonFilter } from '../src/routes/lessons.js';
 import { createMockDb } from './mock-db.js';
 
-async function startLessonServer(lessons) {
-  const db = createMockDb({ lessons });
+async function startLessonServer(lessons, teachers = []) {
+  const db = createMockDb({ lessons, teachers });
   const app = createApp({ db });
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -85,6 +85,33 @@ test('PUT /lessons/:id updates spaces and rejects invalid payloads', async () =>
     const updated = await okRes.json();
     assert.equal(updated.spaces, 3);
     assert.equal(updated.price, 27);
+  } finally {
+    server.close();
+  }
+});
+
+test('GET /lessons/:id returns lesson with teacher details and handles missing or invalid ids', async () => {
+  const teacherId = new ObjectId();
+  const lessonId = new ObjectId();
+  const missingId = new ObjectId();
+
+  const { server, baseUrl } = await startLessonServer(
+    [{ _id: lessonId, subject: 'Mathematics', location: 'Hendon', price: 25, spaces: 5, teacherId: teacherId.toString() }],
+    [{ _id: teacherId, name: 'Priya Nair', specialty: 'STEM' }]
+  );
+
+  try {
+    const badRes = await fetch(`${baseUrl}/lessons/invalid-id`);
+    assert.equal(badRes.status, 400);
+
+    const missingRes = await fetch(`${baseUrl}/lessons/${missingId}`);
+    assert.equal(missingRes.status, 404);
+
+    const okRes = await fetch(`${baseUrl}/lessons/${lessonId}`);
+    assert.equal(okRes.status, 200);
+    const detail = await okRes.json();
+    assert.equal(detail.subject, 'Mathematics');
+    assert.equal(detail.teacher.name, 'Priya Nair');
   } finally {
     server.close();
   }

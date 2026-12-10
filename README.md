@@ -14,6 +14,7 @@ Node.js and Express.js REST API connected to MongoDB Atlas using the official na
 ## API Endpoints
 - `GET /health` — Server and MongoDB Atlas health ping
 - `GET /lessons` — Retrieve all lessons (supports `?q=` search across subject, location, price, spaces and `?teacherId=`)
+- `GET /lessons/:id` — Retrieve single lesson details and its assigned teacher profile
 - `POST /orders` — Validate customer name/phone and save order
 - `PUT /lessons/:id` — Update lesson attributes and available `spaces`
 - `GET /teachers` — Retrieve all teachers
