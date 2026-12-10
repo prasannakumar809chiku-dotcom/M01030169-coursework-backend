@@ -23,6 +23,10 @@ test('seed.json satisfies coursework requirements (10+ lessons, 5 initial spaces
     assert.equal(typeof lesson.price, 'number');
     assert.equal(lesson.spaces, 5, `${lesson.subject} must start with 5 spaces`);
     assert.ok(teacherCodes.has(lesson.teacherCode), `${lesson.subject} must reference a valid teacherCode`);
+    assert.equal(typeof lesson.ageGroup, 'string');
+    assert.equal(typeof lesson.durationMinutes, 'number');
+    assert.equal(typeof lesson.description, 'string');
+    assert.ok(Array.isArray(lesson.learningOutcomes) && lesson.learningOutcomes.length >= 3);
 
     const imagePath = path.join(imagesDir, lesson.image);
     const stat = await fs.stat(imagePath);
