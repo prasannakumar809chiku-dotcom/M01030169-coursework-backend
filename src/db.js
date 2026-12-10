@@ -16,16 +16,23 @@ export async function connectToDatabase(uri = process.env.MONGODB_URI, dbName = 
     return { client: cachedClient, db: cachedDb };
   }
 
-  const client = new MongoClient(uri);
-  await client.connect();
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
+  try {
+    await client.connect();
 
-  const db = client.db(dbName);
-  await db.command({ ping: 1 });
+    const db = client.db(dbName);
+    await db.command({ ping: 1 });
 
-  cachedClient = client;
-  cachedDb = db;
+    cachedClient = client;
+    cachedDb = db;
 
-  return { client, db };
+    return { client, db };
+  } catch (error) {
+    await client.close().catch(() => {});
+    throw new Error(
+      `Atlas connection failed (${error.message}). Check MONGODB_URI and MongoDB Atlas Network Access IP allowlist.`
+    );
+  }
 }
 
 export async function closeDatabase() {
