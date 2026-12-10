@@ -23,4 +23,4 @@ Node.js and Express.js REST API connected to MongoDB Atlas using the official na
 
 ## Live Links
 - Back-end GitHub Repository: https://github.com/prasannakumar809chiku-dotcom/M01030169-coursework-backend
-- Render `/lessons` API URL: `<TODO: add https://...-m01030169.onrender.com/lessons>`
+- Render `/lessons` API URL: https://afterschool-m01030169.onrender.com/lessons
